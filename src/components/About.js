@@ -19,6 +19,8 @@ export default function About({ language }) {
     },
   };
 
+  const selected = content[language] || content['es'];
+
   return (
     <section className="cv-section about-section" id="about">
       <div className="about-layout">
@@ -175,14 +177,23 @@ export default function About({ language }) {
           </svg>
         </div>
 
-        <div className="cv-section about-card" id="about">
-          <h2 className="section-title about-title">
-            <User className="icon-gray about-icon" />
-            <span>{content[language].title}</span>
-          </h2>
-          <p className="section-body about-body">
-            {content[language].description}
-          </p>
+        <div className="about-card-shell">
+          <span className="about-deco about-deco--top-star" aria-hidden="true">✦</span>
+          <span className="about-deco about-deco--top-cross" aria-hidden="true">+</span>
+          <span className="about-deco about-deco--right-spark" aria-hidden="true">✦</span>
+          <span className="about-deco about-deco--right-dot" aria-hidden="true" />
+          <span className="about-deco about-deco--bottom-star" aria-hidden="true">✦</span>
+          <span className="about-deco about-deco--bottom-dot" aria-hidden="true" />
+
+          <div className="cv-section about-card">
+            <h2 className="section-title about-title">
+              <User className="icon-gray about-icon" />
+              <span>{selected.title}</span>
+            </h2>
+            <p className="section-body about-body">
+              {selected.description}
+            </p>
+          </div>
         </div>
       </div>
     </section>

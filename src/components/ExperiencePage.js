@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, Globe } from 'lucide-react';
+import { Briefcase, Calendar, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import LanguageToggle from './LanguageToggle';
 import './ExperiencePage.css';
@@ -8,6 +8,8 @@ export default function ExperiencePage({ language, onLanguageChange }) {
   const content = {
     es: {
       pageTitle: 'Experiencia Profesional',
+      logLabel: 'Registro de búsqueda profesional',
+      subtitle: 'Mi recorrido profesional, proyectos desarrollados y evolución en entornos digitales.',
       backButton: '← Volver al CV',
       entries: [
         {
@@ -96,9 +98,11 @@ export default function ExperiencePage({ language, onLanguageChange }) {
     },
     en: {
       pageTitle: 'My Full Professional Experience',
+      logLabel: 'Career Quest Log',
+      subtitle: 'My career path, built projects, and growth across digital environments.',
       backButton: '← Back to CV',
       entries: [
-         {
+        {
           title: 'Developer – CENIT',
           link: 'https://www.cenitcon.com/',
           dates: 'December 2025 – August 2026',
@@ -188,39 +192,64 @@ export default function ExperiencePage({ language, onLanguageChange }) {
 
   return (
     <div className="experience-page-container">
-      <div className="page-header">
-        <h1 className="experience-page-title">{selected.pageTitle}</h1>
-        <LanguageToggle language={language} onLanguageChange={onLanguageChange} />
-      </div>
+      <div className="experience-inner">
+        <div className="page-header">
+          <Link to="/" className="back-button">
+            {selected.backButton}
+          </Link>
 
-      <Link to="/" className="back-button">
-        {selected.backButton}
-      </Link>
-
-      <div className="experience-body">
-        {selected.entries.map((entry, index) => (
-          <div className="experience-entry" key={index}>
-            <h3 className="experience-job-title">
-              {entry.title}
-              {entry.link && (
-                <a
-                  href={entry.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="company-icon-link"
-                >
-                  <Globe className="company-icon" />
-                </a>
-              )}
-            </h3>
-            <p className="experience-job-dates">{entry.dates}</p>
-            <ul className="experience-job-details">
-              {entry.details.map((detail, i) => (
-                <li key={i}>{detail}</li>
-              ))}
-            </ul>
+          <div className="language-box">
+            <LanguageToggle language={language} onLanguageChange={onLanguageChange} />
           </div>
-        ))}
+        </div>
+
+        <header className="experience-hero">
+          <div className="experience-hero-tag">
+            <Briefcase size={15} aria-hidden="true" />
+            <span>{selected.logLabel}</span>
+          </div>
+          <h1 className="experience-page-title">{selected.pageTitle}</h1>
+          <p className="experience-page-subtitle">{selected.subtitle}</p>
+        </header>
+
+        <div className="experience-body">
+          {selected.entries.map((entry, index) => (
+            <article className="experience-entry" key={index}>
+              <div className="experience-entry-top">
+                <div className="experience-title-group">
+                  <span className="experience-index" aria-hidden="true">
+                    #{String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="experience-job-title">
+                    <span>{entry.title}</span>
+                    {entry.link && (
+                      <a
+                        href={entry.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="company-icon-link"
+                        aria-label={entry.title}
+                      >
+                        <Globe className="company-icon" size={17} />
+                      </a>
+                    )}
+                  </h3>
+                </div>
+
+                <span className="experience-job-dates">
+                  <Calendar size={14} aria-hidden="true" />
+                  <span>{entry.dates}</span>
+                </span>
+              </div>
+
+              <ul className="experience-job-details">
+                {entry.details.map((detail, i) => (
+                  <li key={i}>{detail}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   );

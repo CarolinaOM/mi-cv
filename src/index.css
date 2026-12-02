@@ -12,3 +12,146 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+.portfolio-main {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.portfolio-content {
+  position: relative;
+  z-index: 1;
+}
+
+.page-decorations {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.corner-blob {
+  position: absolute;
+  border-radius: 58% 42% 51% 49% / 44% 56% 44% 56%;
+  opacity: 0.24;
+  filter: blur(1px);
+}
+
+.corner-blob--top-left {
+  top: -70px;
+  left: -70px;
+  width: 240px;
+  height: 220px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+}
+
+.corner-blob--top-right {
+  top: -75px;
+  right: -75px;
+  width: 230px;
+  height: 210px;
+  background: linear-gradient(135deg, #2dd4bf, #0f766e);
+}
+
+.corner-blob--bottom-left {
+  bottom: -85px;
+  left: -75px;
+  width: 260px;
+  height: 230px;
+  background: linear-gradient(135deg, #14b8a6, #3b82f6);
+}
+
+.corner-blob--bottom-right {
+  bottom: -85px;
+  right: -75px;
+  width: 270px;
+  height: 230px;
+  background: linear-gradient(135deg, #9333ea, #2dd4bf);
+}
+
+.deco-code {
+  position: absolute;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1rem;
+  font-weight: 800;
+  color: rgba(76, 29, 149, 0.24);
+}
+
+.deco-code--left-top {
+  top: 250px;
+  left: 24px;
+}
+
+.deco-code--right-top {
+  top: 270px;
+  right: 26px;
+  color: rgba(15, 118, 110, 0.26);
+}
+
+.deco-star {
+  position: absolute;
+  font-size: 1.15rem;
+  font-weight: 800;
+  animation: decoFloat 3.4s ease-in-out infinite;
+}
+
+.deco-star--left-mid {
+  top: 48%;
+  left: 34px;
+  color: rgba(124, 58, 237, 0.35);
+}
+
+.deco-star--right-mid {
+  top: 52%;
+  right: 36px;
+  color: rgba(15, 118, 110, 0.38);
+}
+
+.deco-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.deco-dot--left-low {
+  bottom: 24%;
+  left: 42px;
+  background-color: rgba(147, 51, 234, 0.28);
+}
+
+.deco-dot--right-low {
+  bottom: 28%;
+  right: 42px;
+  background-color: rgba(20, 184, 166, 0.32);
+}
+
+@keyframes decoFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deco-star {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .deco-code,
+  .deco-star,
+  .deco-dot {
+    display: none;
+  }
+
+  .corner-blob {
+    opacity: 0.16;
+    transform: scale(0.75);
+  }
+}

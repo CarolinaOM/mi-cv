@@ -3,10 +3,11 @@
   box-sizing: border-box;
 }
 
-/* Estilos para el contenedor de la sección 'Acerca de mí' */
 .about-section {
-  padding: 28px 36px 12px;
-  margin: 16px auto 0;
+  position: relative;
+  z-index: 1;
+  padding: 28px 36px 28px;
+  margin: 16px auto 28px;
   max-width: 1080px;
   font-family: 'Segoe UI', sans-serif;
   color: #f8fafc;
@@ -19,7 +20,6 @@
   gap: 28px;
 }
 
-/* Muñeca ilustrada nítida y animada */
 .dev-doll-wrapper {
   flex-shrink: 0;
   width: 146px;
@@ -79,11 +79,84 @@
   }
 }
 
-/* Tarjeta oscura tipo consola/código */
-.about-card {
+.about-card-shell {
   position: relative;
   flex: 1;
   max-width: 820px;
+}
+
+.about-deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  animation: aboutTwinkle 2.6s ease-in-out infinite;
+}
+
+.about-deco--top-star {
+  top: -14px;
+  right: 46px;
+  color: #f59e0b;
+  font-size: 1.15rem;
+}
+
+.about-deco--top-cross {
+  top: -12px;
+  right: 18px;
+  color: #0d9488;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.about-deco--right-spark {
+  top: 44%;
+  right: -18px;
+  color: #7c3aed;
+  font-size: 1.1rem;
+  animation-delay: 0.5s;
+}
+
+.about-deco--right-dot {
+  top: 62%;
+  right: -14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #2dd4bf;
+  animation-delay: 0.9s;
+}
+
+.about-deco--bottom-star {
+  bottom: -14px;
+  right: 52px;
+  color: #f59e0b;
+  font-size: 1.05rem;
+  animation-delay: 0.3s;
+}
+
+.about-deco--bottom-dot {
+  bottom: -10px;
+  right: 22px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #8b5cf6;
+  animation-delay: 0.7s;
+}
+
+@keyframes aboutTwinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.22) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.about-card {
+  position: relative;
+  width: 100%;
   background: linear-gradient(135deg, #1e1b4b 0%, #172554 55%, #134e4a 100%);
   border: 2px solid #8b5cf6;
   border-radius: 18px;
@@ -92,7 +165,6 @@
   text-align: left;
 }
 
-/* Estilos de los títulos */
 .section-title.about-title {
   font-size: 1.75rem;
   font-weight: 800;
@@ -106,7 +178,6 @@
   color: #ffffff;
 }
 
-/* Estilos para el texto del cuerpo */
 .section-body.about-body {
   font-size: 1.06rem;
   line-height: 1.8;
@@ -118,7 +189,6 @@
   padding: 0;
 }
 
-/* Estilos para el icono del título */
 .icon-gray.about-icon {
   width: 24px;
   height: 24px;
@@ -135,14 +205,16 @@
 @media (prefers-reduced-motion: reduce) {
   .dev-doll-wrapper,
   .doll-wave-arm,
-  .doll-wave-marks {
+  .doll-wave-marks,
+  .about-deco {
     animation: none;
   }
 }
 
 @media (max-width: 768px) {
   .about-section {
-    padding: 24px 18px 8px;
+    padding: 24px 18px 20px;
+    margin: 12px auto 20px;
   }
 
   .about-layout {
@@ -158,8 +230,11 @@
     width: 124px;
   }
 
-  .about-card {
+  .about-card-shell {
     width: 100%;
+  }
+
+  .about-card {
     padding: 20px;
   }
 
