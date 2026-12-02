@@ -1,59 +1,126 @@
+.education-wrapper,
+.education-wrapper * {
+  box-sizing: border-box;
+}
+
+.education-wrapper {
+  max-width: 820px;
+  margin: 44px auto 48px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Encabezado sutil superior tipo "Tech Skill Tree" */
+.skill-tree-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+}
+
+.skill-tree-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.skill-tree-line {
+  flex: 1;
+  height: 2px;
+  max-width: 190px;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), #8b5cf6, rgba(20, 184, 166, 0.35));
+  border-radius: 999px;
+}
+
 .education-section {
-    background: linear-gradient(135deg, #1e3a8a, #9333ea);
-    color: #fff;
-    padding: 10px 40px;
-    margin: 0 auto 30px; 
-    max-width: 800px;
-    border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-    font-family: 'Segoe UI', sans-serif;
-    transition: transform 0.3s ease;
-    text-align: center;
+  position: relative;
+  background: linear-gradient(155deg, #2b1d5e 0%, #3b237a 55%, #2d1b69 100%);
+  color: #ffffff;
+  padding: 22px 32px 26px;
+  margin: 0 auto;
+  width: 100%;
+  border: 2px solid #7c3aed;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(30, 27, 75, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: center;
 }
 
 .education-section:hover {
-    transform: scale(1.02);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(76, 29, 149, 0.28);
 }
 
 .education-title {
-    font-size: 1.8rem;
-    font-weight: bold;
-    margin-bottom: 8px;
-    text-transform: none;
-    letter-spacing: 1px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0 0 16px;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
 }
 
 .education-entry {
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 0.7rem 1.2rem; /* ✅ Padding actual para el cuadro interior */
-    border-left: 4px solid #9333ea;
-    border-radius: 8px;
-    font-size: 1.15rem;
-    line-height: 1.4;
-    text-align: left; 
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(196, 181, 253, 0.42);
+  padding: 16px 22px;
+  border-radius: 12px;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  text-align: left;
+  color: #f5f3ff;
+}
+
+.education-degree {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.education-line {
+  color: #ede9fe;
 }
 
 .education-icon {
-    width: 24px;
-    height: 24px;
-    margin-right: 10px;
-    vertical-align: middle;
-    stroke: white !important;
-    color: white !important;
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
+  stroke: #f59e0b !important;
+  color: #f59e0b !important;
+  flex-shrink: 0;
 }
 
 /* ➡️ Ajustes específicos para dispositivos móviles */
 @media (max-width: 768px) {
-    .education-section {
-        padding: 10px 10px; /* Padding lateral del cuadro exterior se maneja con margin */
-        margin: 0 20px 30px; /* Margin lateral del cuadro exterior */
-    }
+  .education-wrapper {
+    margin: 34px auto 40px;
+    padding: 0 16px;
+  }
 
-    .education-entry {
-        padding: 0.7rem 20px; /* ✅ Ajuste del padding horizontal del cuadro interior para móvil */
-    }
+  .skill-tree-line {
+    max-width: 60px;
+  }
+
+  .education-section {
+    padding: 18px 16px 20px;
+  }
+
+  .education-title {
+    font-size: 1.5rem;
+  }
+
+  .education-entry {
+    padding: 14px 16px;
+    font-size: 1rem;
+  }
 }
